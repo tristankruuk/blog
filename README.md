@@ -179,6 +179,12 @@ The command should return `True`.
 
 # Running Laravel
 
+```
+php artisan storage:link
+```
+
+# Running Laravel
+
 Start the Laravel development environment using:
 
 ```powershell
