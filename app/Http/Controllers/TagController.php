@@ -49,7 +49,7 @@ class TagController extends Controller
      */
     public function edit(Tag $tag)
     {
-        return view('tags.show', compact('tag'));
+        return view('tags.edit', compact('tag'));
     }
 
     /**
