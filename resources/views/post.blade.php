@@ -2,8 +2,30 @@
 @section('content')
     <div class="container mx-auto">
         @include('partials.post-card')
+
         <h1>Comments:</h1>
-        @foreach($post->comments as $comment)
+
+        @auth
+            <form action="{{ route('comments.store', $post) }}" method="POST"
+                class="card bg-base-300 shadow-sm mx-auto p-3">
+                @csrf
+
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Comment</legend>
+
+                    <textarea name="body" class="textarea h-36 w-full @error('body') textarea-error @enderror"
+                        placeholder="Write a comment">{{ old('body') }}</textarea>
+
+                    @error('body')
+                        <p class="label text-error">{{ $message }}</p>
+                    @enderror
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary">Add comment</button>
+            </form>
+        @endauth
+
+        @foreach ($post->comments as $comment)
             <div class="card bg-base-300 shadow-sm mt-2">
                 <div class="card-body">
                     <p>{{ $comment->body }}</p>
